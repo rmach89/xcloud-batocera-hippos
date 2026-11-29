@@ -1328,7 +1328,7 @@ const osk = {
       position: 'fixed', left: '0', right: '0', bottom: '0', zIndex: '2147483646',
       background: 'rgba(12,12,12,0.97)', borderTop: `3px solid ${GREEN}`,
       padding: '18px 3% 22px', font: `600 24px ${FONT_STACK}`, color: '#fff', boxSizing: 'border-box',
-      userSelect: 'none'
+      userSelect: 'none', maxHeight: '100vh', overflowY: 'auto'   // a short screen: never taller than it
     });
     // mouse: click a key. mousedown (not click) and preventDefault, so the
     // text box keeps the focus and a real keyboard keeps typing into it.
