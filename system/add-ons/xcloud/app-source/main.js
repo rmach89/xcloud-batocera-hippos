@@ -2832,9 +2832,37 @@ function logZoom() {
   if (appZoom() < 1) log(`small screen (${width}x${height}): app pages at ${Math.round(appZoom() * 100)}%, Xbox at ${Math.round(siteZoom() * 100)}%`);
 }
 
+// an app page that is still taller or wider than the screen at that zoom
+// (the welcome screen on 640x480, a long translation): smaller again, until
+// all of it shows
+function fitAppPage(wc) {
+  const z = appZoom();
+  fitZoom(wc, z);
+  if (z >= 1 && cfg.small_screen_zoom === false) return;
+  setTimeout(() => {
+    if (wc.isDestroyed()) return;
+    // the page's own boxes, measured: a centered card that is too tall spills
+    // off the top as well as the bottom, which the scroll size doesn't show
+    wc.executeJavaScript(`(function () {
+      var t = 0, l = 0, b = innerHeight, r = innerWidth;
+      Array.prototype.forEach.call(document.body.children, function (e) {
+        var c = e.getBoundingClientRect(), st = getComputedStyle(e);
+        if (!c.width || !c.height || st.display === 'none' || st.visibility === 'hidden' || st.position === 'fixed') return;
+        t = Math.min(t, c.top); l = Math.min(l, c.left); b = Math.max(b, c.bottom); r = Math.max(r, c.right);
+      });
+      return [Math.max(r - l, document.documentElement.scrollWidth), Math.max(b - t, document.documentElement.scrollHeight), innerWidth, innerHeight];
+    })()`).then(([sw, sh, w, h]) => {
+      if (wc.isDestroyed() || !w || !h || (sw <= w + 1 && sh <= h + 1)) return;
+      const nz = Math.max(0.4, wc.getZoomFactor() * Math.min(w / sw, h / sh) * 0.98);
+      log(`a page didn't fit the screen (${sw}x${sh} for ${w}x${h}): zoomed to ${Math.round(nz * 100)}%`);
+      fitZoom(wc, nz);
+    }).catch(() => { /* page between loads */ });
+  }, 150);
+}
+
 function showAppPage(wc, name, html) {
   // the app's own page: scaled to fit a small screen
-  wc.once('did-finish-load', () => { logZoom(); fitZoom(wc, appZoom()); });
+  wc.once('did-finish-load', () => { logZoom(); fitAppPage(wc); });
   const file = path.join(app.getPath('userData'), name);
   try {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -4570,8 +4598,8 @@ function makeMainWin() {
   // a screen that changes size (rotated, another display): the zoom follows
   win.on('resize', () => {
     const wc = win.webContents;
-    fitZoom(wc, /^file:/.test(wc.getURL()) ? appZoom() : siteZoom());
-    if (overlay) fitZoom(overlay.webContents, appZoom());
+    if (/^file:/.test(wc.getURL())) fitAppPage(wc); else fitZoom(wc, siteZoom());
+    if (overlay) fitAppPage(overlay.webContents);
   });
   return win;
 }

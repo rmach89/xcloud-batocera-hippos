@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.6 (November 2026)
+Version 1.3.7 (November 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -604,6 +604,16 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.7
+-------------------
+- Small screens: an app screen that still doesn't fit after scaling
+  (the welcome screen at 640x480 ran off the top and bottom) is made
+  smaller again until all of it shows. Checked at 640x480 (R36S):
+  welcome screen, Settings, "Who's playing?", the PIN pad and the
+  prompts all fit.
+- The on-screen keyboard is never taller than the screen; on a very
+  short one it scrolls.
 
 What's new in 1.3.6
 -------------------

@@ -2,6 +2,11 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.7
+
+- Small screens: an app screen that still doesn't fit after scaling (the welcome screen at 640x480 ran off the top and bottom) is made smaller again until all of it shows. Checked at 640x480 (R36S): welcome screen, Settings, "Who's playing?", the PIN pad and the prompts all fit.
+- The on-screen keyboard is never taller than the screen; on a very short one it scrolls.
+
 ## 1.3.6
 
 - **Small screens** (handhelds such as the R36S at 640x480): the welcome screen, Settings, "Who's playing?", the PIN pad and the other app screens are scaled down to fit instead of running off the edges, and the Xbox pages are zoomed out a little (to 67% at most, so the text stays readable). Screens of 1000x720 and up are unchanged. `"small_screen_zoom": false` in config.json turns it off.
