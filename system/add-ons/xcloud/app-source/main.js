@@ -92,6 +92,7 @@ const DEFAULTS = {
   auto_reconnect: true,      // a dropped stream: press Xbox's own reconnect button
   language: 'auto',          // 'auto' = the same as Batocera
   controller_fix: true,      // put controllers the browser doesn't know (Steam Deck...) in the Xbox layout
+  small_screen_zoom: true,   // screens smaller than 1000x720 (R36S, 640x480): the app's pages scaled to fit, Xbox zoomed out a little
   game_list: 'off',          // EmulationStation's Xbox Cloud list: 'off' (just the app), 'all' cloud games, 'free' (free with ads) or 'picked' ones
   game_list_3d: false,       // the games' pictures in that list: 3D cases instead of the flat box art
   sign_out_on_exit: false,   // sign out of Xbox every time the app closes
@@ -2803,7 +2804,37 @@ function afterIntro() {
   }, 8000);
 }
 
+// Small screens (handhelds such as the R36S at 640x480): the app's own pages
+// are laid out for about 1000x720, so they're scaled down to fit; the Xbox
+// site is zoomed out a little (not as far: its text would get too small)
+const APP_W = 1000, APP_H = 720;
+function screenSize() {
+  try { if (mainWin) { const b = mainWin.getContentBounds(); if (b.width && b.height) return b; } } catch (e) { /* ignore */ }
+  try { return electron.screen.getPrimaryDisplay().size; } catch (e) { return { width: 1280, height: 720 }; }
+}
+function appZoom() {
+  if (cfg.small_screen_zoom === false) return 1;
+  const { width, height } = screenSize();
+  return Math.max(0.4, Math.min(1, width / APP_W, height / APP_H));
+}
+function siteZoom() {
+  const z = appZoom();
+  return z >= 1 ? 1 : Math.max(0.67, z);
+}
+function fitZoom(wc, z) {
+  try { if (!wc.isDestroyed() && Math.abs(wc.getZoomFactor() - z) > 0.001) wc.setZoomFactor(z); } catch (e) { /* ignore */ }
+}
+let zoomLogged = false;
+function logZoom() {
+  if (zoomLogged) return;
+  zoomLogged = true;
+  const { width, height } = screenSize();
+  if (appZoom() < 1) log(`small screen (${width}x${height}): app pages at ${Math.round(appZoom() * 100)}%, Xbox at ${Math.round(siteZoom() * 100)}%`);
+}
+
 function showAppPage(wc, name, html) {
+  // the app's own page: scaled to fit a small screen
+  wc.once('did-finish-load', () => { logZoom(); fitZoom(wc, appZoom()); });
   const file = path.join(app.getPath('userData'), name);
   try {
     fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -4516,6 +4547,8 @@ function makeMainWin() {
   win.webContents.on('dom-ready', () => {
     const wc = win.webContents;
     if (/^file:/.test(wc.getURL())) return;
+    // Xbox's pages on a small screen: zoomed out a little
+    fitZoom(wc, siteZoom());
     wc.executeJavaScript(`${PAD_GATE} window.__xcloudPadFix = ${cfg.controller_fix !== false};` +
       (overlay ? ' window.__xcloudPadsBlocked = true;' : '')).catch(() => { /* page between loads */ });
     if (onXboxPlay(wc.getURL())) wc.executeJavaScript(streamScript()).catch(() => { /* page between loads */ });
@@ -4534,6 +4567,12 @@ function makeMainWin() {
   win.on('close', e => { if (!exiting && mainWin === win) { e.preventDefault(); fastExit('window closed (Alt+F4)'); } });
   win.on('closed', () => { if (mainWin === win) mainWin = null; });
   win.on('resize', fitOverlay);
+  // a screen that changes size (rotated, another display): the zoom follows
+  win.on('resize', () => {
+    const wc = win.webContents;
+    fitZoom(wc, /^file:/.test(wc.getURL()) ? appZoom() : siteZoom());
+    if (overlay) fitZoom(overlay.webContents, appZoom());
+  });
   return win;
 }
 

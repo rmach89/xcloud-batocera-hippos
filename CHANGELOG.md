@@ -2,6 +2,14 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.6
+
+- **Small screens** (handhelds such as the R36S at 640x480): the welcome screen, Settings, "Who's playing?", the PIN pad and the other app screens are scaled down to fit instead of running off the edges, and the Xbox pages are zoomed out a little (to 67% at most, so the text stays readable). Screens of 1000x720 and up are unchanged. `"small_screen_zoom": false` in config.json turns it off.
+
+## 1.3.5
+
+- Same code as 1.3.4 (a re-published release).
+
 ## 1.3.4
 
 - **Xbox Cloud Gaming Settings** is in the Xbox Cloud Gaming game list, right under " Xbox Cloud Gaming" (Batocera and HippOS), with the settings icon. It opens just the Settings screen, like the F1 shortcut, and closing it brings you back to the list. Both entries stay at the top when the cloud games are listed too.
