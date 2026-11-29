@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.4 (November 2026)
+Version 1.3.6 (November 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -543,6 +543,8 @@ the Settings screen; these are only in the file:
   show_exit_tip      false: never show the welcome screen at start
   return_to_carousel false: stay on the Xbox Cloud list after closing
   controller_fix     false: don't rearrange unknown controllers
+  small_screen_zoom  false: don't scale the app's screens and the Xbox
+                     pages down on screens smaller than 1000x720
   allowed            extra sites the app may open. A "blocked" line in
                      xcloud-app.log names one it refused.
   electron_version   pin a browser engine version (empty = newest)
@@ -602,6 +604,15 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.6
+-------------------
+- Small screens (handhelds such as the R36S at 640x480): the welcome
+  screen, Settings, "Who's playing?", the PIN pad and the other app
+  screens are scaled down to fit instead of running off the edges, and
+  the Xbox pages are zoomed out a little (to 67% at most, so the text
+  stays readable). Screens of 1000x720 and up are unchanged. To turn it
+  off: "small_screen_zoom": false in config.json.
 
 What's new in 1.3.4
 -------------------
