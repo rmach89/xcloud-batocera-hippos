@@ -58,23 +58,35 @@ fi
 
 # Batocera has no printing library (libcups), which the engine requires even
 # though the app never prints.
-#  - BUA installed: use BUA's shared libraries, never the stand-in.
-#  - No BUA: use the do-nothing stand-in in ./lib, and only if the system
-#    doesn't have the real library.
+#  - the system has it (BUA's link service puts BUA's copy in /usr/lib at
+#    boot): nothing to do
+#  - BUA installed but its copy not linked: that one library, from a folder
+#    of the app's own. Never all of BUA's .dep folder: it also holds older
+#    graphics, video and Wayland libraries (libva, libwayland-client...)
+#    that would replace the system's own and break the picture or the
+#    video decoding
+#  - otherwise the do-nothing stand-in in ./lib
 # Checking the engine's libraries is slow (it's a large program), so the
 # result is worked out once and remembered until the engine changes.
 BUA_DEP=/userdata/system/add-ons/.dep
-if [ -d "$BUA_DEP" ]; then
-    export LD_LIBRARY_PATH="$BUA_DEP${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
-    echo "BUA found: using its libraries from $BUA_DEP."
-else
+BUA_CUPS="$BUA_DEP/libcups.so.2"
+[ "$ARCH" = arm64 ] && [ -f "$BUA_DEP/arm64/libcups.so.2" ] && BUA_CUPS="$BUA_DEP/arm64/libcups.so.2"
+# the system's copy was BUA's link, and BUA is gone now: check again
+if [ "$(cat "$LIBCHECK" 2>/dev/null)" = system ] && [ -L /usr/lib/libcups.so.2 ] && [ ! -e /usr/lib/libcups.so.2 ]; then
+    rm -f "$LIBCHECK"
+fi
+{
     if [ ! -f "$LIBCHECK" ] || [ "$BIN" -nt "$LIBCHECK" ]; then
         if ldd "$BIN" 2>/dev/null | grep -q 'libcups.so.2 => not found'; then echo stub > "$LIBCHECK"; else echo system > "$LIBCHECK"; fi
         missing="$(LD_LIBRARY_PATH="$STUB" ldd "$BIN" 2>/dev/null | grep 'not found')"
         [ -n "$missing" ] && echo "Missing libraries:" && echo "$missing"
     fi
     if [ "$(cat "$LIBCHECK" 2>/dev/null)" = "stub" ]; then
-        if [ -d "$STUB" ]; then
+        if [ -f "$BUA_CUPS" ]; then
+            mkdir -p "$FILES/bua-lib" && ln -sf "$BUA_CUPS" "$FILES/bua-lib/libcups.so.2"
+            export LD_LIBRARY_PATH="$FILES/bua-lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+            echo "BUA found: using its printing library ($BUA_CUPS) and nothing else from it."
+        elif [ -d "$STUB" ]; then
             export LD_LIBRARY_PATH="$STUB${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
             echo "No BUA: using the stand-in printing library from $STUB."
         else
@@ -82,7 +94,7 @@ else
             echo "libcups2 isn't on this system any more, and the app's stand-in for it wasn't installed: run the installer again."
         fi
     fi
-fi
+}
 
 export HOME="$FILES"
 export XCLOUD_HOME="$FILES"

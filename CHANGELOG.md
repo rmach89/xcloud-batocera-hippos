@@ -2,6 +2,12 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.8
+
+- With BUA (Batocera Unofficial Add-ons) installed, the app takes only BUA's printing library (libcups2), not BUA's whole shared-library folder (.dep). That folder also holds older video and Wayland libraries (libva, libwayland-client...), which replaced the system's own inside the app and could break the picture or the hardware video decoding.
+- The app's stand-in printing library is installed even when BUA has the real one, so the app still starts if BUA is removed later. When BUA's boot link to libcups goes away, the app checks again.
+- The stand-in's source file moved out of the top of the app's lib folder. BUA's link service links every file at the top of an add-on's lib folder into /usr/lib at boot, so it was putting a link to it there.
+
 ## 1.3.7
 
 - Small screens: an app screen that still doesn't fit after scaling (the welcome screen at 640x480 ran off the top and bottom) is made smaller again until all of it shows. Checked at 640x480 (R36S): welcome screen, Settings, "Who's playing?", the PIN pad and the prompts all fit.

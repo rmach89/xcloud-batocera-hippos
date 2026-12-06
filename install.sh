@@ -192,18 +192,22 @@ for f in "$ROOT/system/add-ons/xcloud/"*; do
     fi
     cp -rf "$f" "$FILES/" || fail "Could not copy $name."
 done
+# an older install kept the stand-in's source at the top of lib/, where
+# BUA's link service links every file into /usr/lib: it's in lib/src now
+rm -f "$FILES/lib/cups-stub.c"
 # the full instructions, next to the app
 [ -f "$ROOT/README.txt" ] && cp -f "$ROOT/README.txt" "$FILES/README.txt"
 # The printing library (libcups2): Electron won't start without it, though
 # the app never prints. The app carries a do-nothing stand-in for systems
-# without it (Batocera); when the system, or BUA, already has the real one,
-# the stand-in isn't installed.
+# without it (Batocera); when the system itself has the real one, the
+# stand-in isn't installed. BUA's copy doesn't count: BUA can be removed
+# later, and then the stand-in is what keeps the app starting.
 has_libcups() {
     ldconfig -p 2>/dev/null | grep -q 'libcups\.so\.2 ' && return 0
     local f
-    for f in /usr/lib/libcups.so.2 /usr/lib/*/libcups.so.2 /lib/libcups.so.2 /lib/*/libcups.so.2 /usr/lib64/libcups.so.2 \
-             "$USERDATA/system/add-ons/.dep/libcups.so.2"; do
-        [ -e "$f" ] && return 0
+    for f in /usr/lib/libcups.so.2 /usr/lib/*/libcups.so.2 /lib/libcups.so.2 /lib/*/libcups.so.2 /usr/lib64/libcups.so.2; do
+        # a link BUA's link service made into its own folder isn't the system's
+        [ -e "$f" ] && ! readlink "$f" 2>/dev/null | grep -q '/add-ons/' && return 0
     done
     return 1
 }
@@ -294,13 +298,13 @@ cat "$LOGDIR/xcloud-install.log" 2>/dev/null
 if [ -f "$FILES/runtime-shared.json" ]; then
     say "Using the Electron already on this system: nothing was downloaded for it."
 elif [ -x "$FILES/runtime/electron" ]; then
-    # check the same way the app runs: BUA's libraries if BUA is
-    # installed, otherwise the stand-in printing library
-    if [ -d "$USERDATA/system/add-ons/.dep" ]; then
-        libpath="$USERDATA/system/add-ons/.dep"
-    else
-        libpath="$FILES/lib/$ARCH"   # (not there when the system has libcups2)
-    fi
+    # check the same way the app runs: only the printing library, BUA's
+    # copy when BUA has one, otherwise the stand-in
+    libpath="$FILES/lib/$ARCH"   # (not there when the system has libcups2)
+    for f in "$USERDATA/system/add-ons/.dep/arm64/libcups.so.2" "$USERDATA/system/add-ons/.dep/libcups.so.2"; do
+        [ "$ARCH" != arm64 ] && [ "${f#*/arm64/}" != "$f" ] && continue
+        [ -f "$f" ] && { mkdir -p "$FILES/bua-lib" && ln -sf "$f" "$FILES/bua-lib/libcups.so.2" && libpath="$FILES/bua-lib"; break; }
+    done
     missing="$(LD_LIBRARY_PATH="$libpath" ldd "$FILES/runtime/electron" 2>/dev/null | grep 'not found')"
     if [ -n "$missing" ]; then
         say "Warning: this system is missing libraries the app needs:"

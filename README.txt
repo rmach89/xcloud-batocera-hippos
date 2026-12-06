@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.7 (November 2026)
+Version 1.3.8 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -605,6 +605,22 @@ Settings > Save logs for help puts them in one zip for sending.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
 
+What's new in 1.3.8
+-------------------
+- With BUA (Batocera Unofficial Add-ons) installed, the app takes only
+  BUA's printing library (libcups2), not BUA's whole shared-library
+  folder (.dep). That folder also holds older video and Wayland
+  libraries (libva, libwayland-client...), which replaced the system's
+  own inside the app and could break the picture or the hardware video
+  decoding.
+- The app's stand-in printing library is installed even when BUA has the
+  real one, so the app still starts if BUA is removed later. When
+  BUA's boot link to libcups goes away, the app checks again.
+- The stand-in's source file moved out of the top of the app's lib
+  folder. BUA's link service links every file at the top of an add-
+  on's lib folder into /usr/lib at boot, so it was putting a link to
+  it there.
+
 What's new in 1.3.7
 -------------------
 - Small screens: an app screen that still doesn't fit after scaling
@@ -654,8 +670,8 @@ What's new in 1.3.2
   used instead of downloading one, on Batocera and HippOS. Updates leave
   it to whoever installed it.
 - The stand-in printing library (libcups2, which Electron needs though
-  the app never prints) is only installed when the system, or BUA,
-  doesn't have the real one.
+  the app never prints) is only installed when the system doesn't have
+  the real one.
 - HippOS: nothing is put in its system area any more. The logo that was
   copied into HippOS's built-in theme with sudo, and the start script
   that put it back, are gone: HippOS's own themes carry the art.
