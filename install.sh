@@ -43,6 +43,8 @@ can_ask() { [ -n "$ASK" ] && [ -t 0 ]; }
 # terminal prompts would wait unseen there, so questions go through dialog.
 BUA=
 [ "$(type -t dialog 2>/dev/null)" = function ] && BUA=1
+# BUA's own installer for this add-on says so too (xcloud/xcloud.sh in BUA)
+[ -n "$XCLOUD_VIA_BUA" ] && BUA=1
 ask_bua() {   # ask_bua <title> <text>: yes / no on BUA's screen (0 = yes)
     dialog --title "$1" --yesno "$2" 0 0
 }
@@ -290,6 +292,14 @@ if [ "$SINGLE" = yes ]; then
     say "Installing Xbox Cloud Gaming and Launch Single Game (downloads about 100 MB the first time)..."
 else
     say "Installing Xbox Cloud Gaming without Launch Single Game (downloads about 100 MB the first time)..."
+fi
+# Installed from BUA: BUA's own Uninstall removes it, so F1 gets no
+# uninstaller. Remembered, so the app's own updates (Settings > Updates)
+# keep it that way; installing by hand from a terminal brings it back.
+if [ -n "$BUA" ]; then
+    touch "$FILES/installed-by-bua"
+elif [ -z "$XCLOUD_NO_UPDATE_CHECK" ]; then
+    rm -f "$FILES/installed-by-bua"
 fi
 XCLOUD_SINGLE_LAUNCH="$SINGLE" bash "$FILES/Install-XboxCloudGaming.sh"
 cat "$LOGDIR/xcloud-install.log" 2>/dev/null

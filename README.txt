@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.8 (December 2026)
+Version 1.3.9 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -554,6 +554,8 @@ so in the log.
 
 Uninstall
 ---------
+Installed from BUA: use BUA's own Uninstall (Game Utilities > Xbox
+Cloud Gaming); F1 has no uninstaller then. Otherwise:
 F1 > Applications > Xbox Cloud Gaming Uninstaller, or:
   bash /userdata/system/add-ons/xcloud/uninstall.sh
 It asks first (and asks for the PIN when a child's profile exists).
@@ -604,6 +606,13 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.9
+-------------------
+- Installed from BUA (Batocera Unofficial Add-ons): F1 > Applications
+  has no Xbox Cloud Gaming Uninstaller, because BUA's own Uninstall
+  removes it. The app's own updates keep it that way; installing by
+  hand from a terminal brings the F1 uninstaller back.
 
 What's new in 1.3.8
 -------------------

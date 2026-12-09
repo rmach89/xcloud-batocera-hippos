@@ -411,6 +411,12 @@ Icon=$FILES/xcloud-icon.png
 Terminal=false
 Categories=Game;batocera.linux;
 DESKTOP_EOF
+# installed from BUA: BUA's own Uninstall removes it, so no F1 uninstaller
+SHORTCUTS="xcloud-xbox-cloud-gaming.desktop xcloud-settings.desktop"
+if [ -f "$FILES/installed-by-bua" ]; then
+    rm -f "$APPS/xcloud-uninstall.desktop" "$DESK_APPS/xcloud-uninstall.desktop" "$SYSAPPS/xcloud-uninstall.desktop"
+else
+SHORTCUTS="xcloud-xbox-cloud-gaming.desktop xcloud-uninstall.desktop xcloud-settings.desktop"
 cat > "$APPS/xcloud-uninstall.desktop" <<DESKTOP_EOF
 [Desktop Entry]
 Version=1.0
@@ -422,6 +428,7 @@ Icon=$FILES/xcloud-uninstall-icon.png
 Terminal=false
 Categories=Utility;batocera.linux;
 DESKTOP_EOF
+fi
 cat > "$APPS/xcloud-settings.desktop" <<DESKTOP_EOF
 [Desktop Entry]
 Version=1.0
@@ -433,24 +440,30 @@ Icon=$FILES/xcloud-settings-icon.png
 Terminal=false
 Categories=Utility;batocera.linux;
 DESKTOP_EOF
-chmod 755 "$APPS/xcloud-xbox-cloud-gaming.desktop" "$APPS/xcloud-uninstall.desktop" "$APPS/xcloud-settings.desktop"
+for f in $SHORTCUTS; do chmod 755 "$APPS/$f"; done
 if [ "$OS" = hippos ]; then
     # HippOS's desktop (F1) has a full menu that reads the user's own folder:
     # no copy in the system area needed
     mkdir -p "$DESK_APPS"
-    for f in xcloud-xbox-cloud-gaming.desktop xcloud-uninstall.desktop xcloud-settings.desktop; do
+    for f in $SHORTCUTS; do
         sed 's/;batocera\.linux;/;/' "$APPS/$f" > "$DESK_APPS/$f" && chmod 755 "$DESK_APPS/$f"
     done
-    echo "Added \"Xbox Cloud Gaming\", \"Xbox Cloud Gaming Settings\" and \"Xbox Cloud Gaming Uninstaller\" to the desktop's applications menu (F1)."
+    echo "Added the Xbox Cloud Gaming shortcuts to the desktop's applications menu (F1)."
 # Batocera's F1 > Applications reads the system folder, so put a copy there too
-elif mkdir -p "$SYSAPPS" 2>/dev/null && cp -f "$APPS/xcloud-xbox-cloud-gaming.desktop" "$APPS/xcloud-uninstall.desktop" "$APPS/xcloud-settings.desktop" "$SYSAPPS/" 2>/dev/null; then
-    chmod 755 "$SYSAPPS/xcloud-xbox-cloud-gaming.desktop" "$SYSAPPS/xcloud-uninstall.desktop" "$SYSAPPS/xcloud-settings.desktop"
+elif mkdir -p "$SYSAPPS" 2>/dev/null && (cd "$APPS" && cp -f $SHORTCUTS "$SYSAPPS/") 2>/dev/null; then
+    for f in $SHORTCUTS; do chmod 755 "$SYSAPPS/$f"; done
 else
     echo "Could not copy the shortcuts to $SYSAPPS."
 fi
 # make F1 re-read its menu
 rm -rf /userdata/system/.cache/menus
-[ "$OS" = hippos ] || echo "Added \"Xbox Cloud Gaming\", \"Xbox Cloud Gaming Settings\" and \"Xbox Cloud Gaming Uninstaller\" to F1 > Applications."
+if [ "$OS" != hippos ]; then
+    if [ -f "$FILES/installed-by-bua" ]; then
+        echo "Added \"Xbox Cloud Gaming\" and \"Xbox Cloud Gaming Settings\" to F1 > Applications (to remove it, use Uninstall in BUA)."
+    else
+        echo "Added \"Xbox Cloud Gaming\", \"Xbox Cloud Gaming Settings\" and \"Xbox Cloud Gaming Uninstaller\" to F1 > Applications."
+    fi
+fi
 
 # the system area forgets changes at every reboot, so
 # xcloud-service.sh links the theme art and F1 shortcuts there from
@@ -539,8 +552,12 @@ if [ "$OS" = hippos ] && [ "$(id -u)" = 0 ]; then
 fi
 
 echo "Installed. Restart EmulationStation to see Xbox Cloud Gaming in the carousel."
-echo "To remove it later: F1 > Applications > Xbox Cloud Gaming Uninstaller,"
-echo "or run: bash /userdata/system/add-ons/xcloud/uninstall.sh"
+if [ -f "$FILES/installed-by-bua" ]; then
+    echo "To remove it later: Uninstall in BUA (Game Utilities > Xbox Cloud Gaming)."
+else
+    echo "To remove it later: F1 > Applications > Xbox Cloud Gaming Uninstaller,"
+    echo "or run: bash /userdata/system/add-ons/xcloud/uninstall.sh"
+fi
 
 # refresh lists (best effort)
 ( sleep 2; curl -s http://127.0.0.1:1234/reloadgames ) >/dev/null 2>&1 &
