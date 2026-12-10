@@ -2,6 +2,10 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.9
+
+- Installed from BUA (Batocera Unofficial Add-ons): F1 > Applications has no Xbox Cloud Gaming Uninstaller, because BUA's own Uninstall removes it. The app's own updates keep it that way; installing by hand from a terminal brings the F1 uninstaller back.
+
 ## 1.3.8
 
 - With BUA (Batocera Unofficial Add-ons) installed, the app takes only BUA's printing library (libcups2), not BUA's whole shared-library folder (.dep). That folder also holds older video and Wayland libraries (libva, libwayland-client...), which replaced the system's own inside the app and could break the picture or the hardware video decoding.

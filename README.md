@@ -151,6 +151,8 @@ F1 → Applications → **Xbox Cloud Gaming Uninstaller**, or:
 bash /userdata/system/add-ons/xcloud/uninstall.sh
 ```
 
+Installed from **BUA**? Use BUA's own Uninstall (Game Utilities → Xbox Cloud Gaming). F1 has no uninstaller then.
+
 It asks before removing anything, and can keep everyone's sign-ins and profiles for a reinstall. When it's done, press Enter to exit; EmulationStation reloads by itself. To remove everything without questions, add `--all`.
 
 ## FAQ
