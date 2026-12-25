@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.9 (December 2026)
+Version 1.3.10 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -606,6 +606,12 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.10
+--------------------
+- Installed from BUA (Batocera Unofficial Add-ons): BUA's Updater
+  updates the app, from this project's published releases. Settings >
+  Updates is hidden then, so there aren't two updaters.
 
 What's new in 1.3.9
 -------------------

@@ -2,6 +2,10 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.10
+
+- Installed from BUA (Batocera Unofficial Add-ons): BUA's Updater updates the app, from this project's published releases. Settings > Updates is hidden then, so there aren't two updaters.
+
 ## 1.3.9
 
 - Installed from BUA (Batocera Unofficial Add-ons): F1 > Applications has no Xbox Cloud Gaming Uninstaller, because BUA's own Uninstall removes it. The app's own updates keep it that way; installing by hand from a terminal brings the F1 uninstaller back.
