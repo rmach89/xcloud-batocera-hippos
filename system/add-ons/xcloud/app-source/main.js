@@ -766,6 +766,7 @@ function settingsHtml() {
     glist: cfg.game_list, g3d: !!cfg.game_list_3d, glCount: glState().mode === cfg.game_list ? (glState().count || 0) : 0, glBusy: !!glRun, glPct,
     game: pageGame(), gpicked: !!(pageGame() && pickedGames().some(g => g.id === pageGame().id)),
     reload: !SETTINGS_MODE,  // Reload dashboard only when the dashboard is open (not from the F1 shortcut)
+    bua: BUA_INSTALL,        // installed from BUA: no Updates row (BUA's Updater does it)
     user: curProfile ? profileName(curProfile) : '',
     backup: newestBackup(),
     pads: cfg.pad_settings
@@ -1129,9 +1130,9 @@ function settingsHtml() {
       .concat(['row-controls', 'row-vib', 'row-pad'].concat(padId() ? ['row-dz', 'row-pvib', 'row-swap'] : []).concat(['row-touch', 'row-batt', 'row-split']).concat(S.split ? ['row-rem'] : []))
       .concat(['row-social', 'row-wait', 'row-splash', 'row-fb', 'row-anim', 'row-ana'])
       .concat(['row-glist'].concat(S.game && GL[gi] === 'picked' ? ['row-gpick'] : []).concat(GL[gi] !== 'off' ? ['row-g3d'] : []))
-      .concat(S.reload ? ['row-reload'] : []).concat(['row-cache', 'row-logs', 'row-backup', 'row-restore', 'row-update', 'buttons']);
+      .concat(S.reload ? ['row-reload'] : []).concat(['row-cache', 'row-logs', 'row-backup', 'row-restore'].concat(S.bua ? [] : ['row-update']).concat(['buttons']));
     LAST = rows.length - 1;
-    ['row-gpick', 'row-g3d', 'row-ut', 'row-us', 'row-rem'].forEach(function (id) { document.getElementById(id).style.display = rows.indexOf(id) >= 0 ? 'flex' : 'none'; });
+    ['row-gpick', 'row-g3d', 'row-ut', 'row-us', 'row-rem', 'row-update'].forEach(function (id) { document.getElementById(id).style.display = rows.indexOf(id) >= 0 ? 'flex' : 'none'; });
   }
   var copen = false;   // the Controls list is showing
   var row = 0, btn = 0, sent = false, confirmUntil = 0, confirmTimer = null;
@@ -3017,6 +3018,7 @@ function handleAction(wc, url) {
   else if (action === 'settings-logs') saveSupportLogs(wc);
   else if (action === 'settings-backup') makeBackup(wc);
   else if (action === 'settings-restore') restoreBackup(wc, u.searchParams.get('f'));
+  else if (/^settings-update-/.test(action) && BUA_INSTALL) log(`${action} ignored: installed from BUA, whose Updater updates it`);
   else if (action === 'settings-update-check') checkForUpdates();
   else if (action === 'settings-nettest') runNetTest(wc);
   else if (/^join-(pad|pick|leave)$/.test(action)) joinAction(wc, action, u.searchParams);
@@ -3717,6 +3719,9 @@ function checkPadBatteries() {
 //    published checksums); Run-App.sh switches to it the next time.
 // Anything that fails leaves the app as it was; every step is in the log.
 const UPDATE_REPO = process.env.XCLOUD_REPO || 'rmach89/xcloud-batocera-hippos';
+// Installed from BUA: BUA's Updater updates it, so the app's own updates
+// (Settings > Updates) are off and the row is hidden
+const BUA_INSTALL = fs.existsSync(path.join(HOME, 'installed-by-bua'));
 // Installed pinned to a tag (install.sh with XCLOUD_TAG writes "tag v1.3.2"
 // in update-ref): updates follow that tag, not main.
 const UPDATE_TAG = (() => {

@@ -78,7 +78,7 @@ To install a fixed version instead of the newest (for a distribution that wants 
 
 ## Updating
 
-- **From the app:** Settings → Help and maintenance → **Updates**. One press checks this repository's main branch for a newer app and Electron for a newer browser engine, and downloads whichever is newer. The new version is installed when you close the app, and your sign-ins, profiles, settings and picked games are kept. If anything fails, nothing changes, and the log says why.
+- **From the app:** Settings → Help and maintenance → **Updates**. One press checks this repository's main branch for a newer app and Electron for a newer browser engine, and downloads whichever is newer. The new version is installed when you close the app, and your sign-ins, profiles, settings and picked games are kept. If anything fails, nothing changes, and the log says why. Installed from BUA, this is BUA's Updater's job instead, and the Updates row isn't shown.
 - **Or run the installer again** (the two lines above). It always gets the newest version.
 
 ## Controls
@@ -151,7 +151,7 @@ F1 → Applications → **Xbox Cloud Gaming Uninstaller**, or:
 bash /userdata/system/add-ons/xcloud/uninstall.sh
 ```
 
-Installed from **BUA**? Use BUA's own Uninstall (Game Utilities → Xbox Cloud Gaming). F1 has no uninstaller then.
+Installed from **BUA**? Use BUA's own Uninstall (Game Utilities → Xbox Cloud Gaming). F1 has no uninstaller then, and BUA's Updater handles updates (Settings → Updates is hidden).
 
 It asks before removing anything, and can keep everyone's sign-ins and profiles for a reinstall. When it's done, press Enter to exit; EmulationStation reloads by itself. To remove everything without questions, add `--all`.
 
