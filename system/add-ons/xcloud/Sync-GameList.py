@@ -405,7 +405,52 @@ def safe_name(title):
     return (t or "Game")[:120]
 
 
+# what the app's own two files hold (Launch-XboxCloudGaming.sh reads "settings")
+OWN_FILES = {DASHBOARD: "Placeholder for Xbox Cloud Gaming. Launching it opens the Xbox Cloud Gaming app.\n",
+             SETTINGS_ENTRY: "settings\n"}
+
+
+def own_entries(root):
+    """The app's own two entries, each in the list or not as Settings > EmulationStation
+    game list says (config.json: list_app_entry, list_settings_entry; both shown unless
+    turned off). The app's own entry stays while no games are listed: with nothing in
+    it, EmulationStation would hide the whole xcloud system."""
+    cfg = read_json(CONFIG, {})
+    games = any((g.findtext("path") or "") not in OWN_FILES for g in root.findall("game"))
+    want = {DASHBOARD: cfg.get("list_app_entry", True) is not False or not games,
+            SETTINGS_ENTRY: cfg.get("list_settings_entry", True) is not False}
+    try:
+        ours = {g.findtext("path"): g for g in ET.parse(os.path.join(FILES, "gamelist.xml")).getroot().findall("game")}
+    except Exception:
+        ours = {}
+    for i, p in enumerate((DASHBOARD, SETTINGS_ENTRY)):
+        f = os.path.join(ROMS, p[2:])
+        there = [g for g in root.findall("game") if (g.findtext("path") or "") == p]
+        if want[p]:
+            if not os.path.exists(f):
+                try:
+                    with open(f, "w") as fh:
+                        fh.write(OWN_FILES[p])
+                except OSError as err:
+                    emit(warning=f"couldn't write {p[2:]} ({err})")
+                    continue
+            if not there and p in ours:
+                g = ours[p]
+                pin_first(g, p)
+                root.insert(i, g)
+        else:
+            for g in there:
+                root.remove(g)
+            try:
+                os.remove(f)
+            except FileNotFoundError:
+                pass
+            except OSError as err:
+                emit(warning=f"couldn't delete {p[2:]} ({err})")
+
+
 def write_gamelist(root):
+    own_entries(root)
     ET.indent(root, "  ") if hasattr(ET, "indent") else None
     write_atomic(GAMELIST, '<?xml version="1.0"?>\n' + ET.tostring(root, encoding="unicode") + "\n")
 
@@ -764,11 +809,30 @@ def apply_played(path):
     return 0
 
 
+def apply_entries():
+    """Settings showed or hid the app's own entries: just those, then EmulationStation
+    reloads its games once the app has closed (the lock is let go first)."""
+    write_gamelist(load_gamelist())
+    open(CHANGED, "w").write("entries\n")
+    emit(done=True, mode="entries")
+    lock = globals().get("_lock")
+    if lock:
+        lock.close()
+    for _ in range(int(os.environ.get("XCLOUD_ENTRIES_WAIT", "3600"))):
+        if alone() and not app_running():
+            break
+        time.sleep(1)
+    reload_es()
+    return 0
+
+
 def main():
     args = sys.argv[1:]
     if args and args[0] == "played" and len(args) > 1:
         time.sleep(float(os.environ.get("XCLOUD_PLAYED_WAIT", "6")))   # after EmulationStation has saved its own list
         return apply_played(args[1])
+    if args and args[0] == "entries":
+        return apply_entries()
     mode = args[0] if args and args[0] in ("all", "free", "picked", "off") else read_json(CONFIG, {}).get("game_list", "off")
     market, lang = market_of(args[args.index("--market") + 1] if "--market" in args and args.index("--market") + 1 < len(args) else "en-us")
     state = read_json(STATE, {})

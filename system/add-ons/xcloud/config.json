@@ -31,6 +31,8 @@
   "controller_fix": true,
   "game_list": "off",
   "game_list_3d": false,
+  "list_app_entry": true,
+  "list_settings_entry": true,
   "sign_out_on_exit": false,
   "electron_version": ""
 }

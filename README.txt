@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.11 (December 2026)
+Version 1.3.12 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -352,6 +352,9 @@ The rows are grouped in sections:
   EmulationStation game list off / all cloud games / free with ads /
                              games I pick
   3D game boxes              3D cases instead of flat box art
+  Show "Xbox Cloud Gaming"   the app's own entry in the list (on)
+  Show "Xbox Cloud Gaming    the Settings entry in the list (on)
+  Settings"
 
   HELP AND MAINTENANCE
   Reload dashboard           reloads Xbox if it's stuck or blank
@@ -397,7 +400,7 @@ Gaming itself stays at the top of the list.
   Games I pick      only the ones you add. On a game's page press F8, or
                     hold LB + RB + LT + RT (L1 + R1 + L2 + R2) for a
                     second. Do it again to take the game out.
-  Off               only Xbox Cloud Gaming itself stays in the list:
+  Off               only Xbox Cloud Gaming and its Settings stay:
                     every other game comes out and every picture the
                     app downloaded is deleted (for good, not to a
                     trash folder)
@@ -408,6 +411,13 @@ meanwhile; it finishes in the background and EmulationStation reloads
 its games when it's done. While it runs, a bar with the percentage shows
 in the bottom-left corner of the dashboard and under the setting in
 Settings.
+
+The two entries "Xbox Cloud Gaming" and "Xbox Cloud Gaming Settings"
+are in the list unless you turn them off with the two Show switches
+under it. "Xbox Cloud Gaming" stays while no games are listed, or
+EmulationStation would hide the whole system. Without it, picking any
+game opens the app; without the Settings entry, press Menu (Start) on
+the app's welcome screen.
 
 3D game boxes: each game becomes a black case with the cover, the
 game's name on the spine and its age rating in the corner. Detailed
@@ -607,6 +617,15 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.12
+--------------------
+- Settings > EmulationStation game list has two new switches: Show
+  "Xbox Cloud Gaming" and Show "Xbox Cloud Gaming Settings". Both are on,
+  as before. Turn one off and that entry leaves the game list (updates
+  and reinstalls keep your choice). "Xbox Cloud Gaming" stays while no
+  games are listed, so the system doesn't disappear.
+- With the game list Off, the Settings entry now stays too.
 
 What's new in 1.3.11
 --------------------
