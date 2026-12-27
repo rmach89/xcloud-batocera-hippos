@@ -65,7 +65,7 @@ SYSAPPS=/usr/share/applications
 restored=0
 # (not on HippOS: its desktop menu reads them from /userdata)
 [ "$OS" = hippos ] && APPS=/nonexistent
-for f in xcloud-xbox-cloud-gaming.desktop xcloud-settings.desktop xcloud-uninstall.desktop; do
+for f in xcloud-xbox-cloud-gaming.desktop xcloud-settings.desktop; do
     if [ -f "$APPS/$f" ] && [ ! -f "$SYSAPPS/$f" ] && cp -f "$APPS/$f" "$SYSAPPS/$f" 2>/dev/null; then
         chmod 755 "$SYSAPPS/$f"
         restored=$((restored+1))

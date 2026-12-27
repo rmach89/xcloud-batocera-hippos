@@ -2,6 +2,11 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.11
+
+- The F1 > Applications uninstaller is gone, to cut clutter: F1 now has just Xbox Cloud Gaming and Xbox Cloud Gaming Settings. Uninstalling moved into the app: Settings > Help and maintenance > Uninstall Xbox Cloud Gaming. It asks what to keep (everything, the settings only, or nothing), asks for the adult PIN first when a child's or teen's profile is set up, then closes the app and removes it.
+- Installed from BUA, uninstalling stays with BUA's Uninstall, and the Settings row isn't shown.
+
 ## 1.3.10
 
 - Installed from BUA (Batocera Unofficial Add-ons): BUA's Updater updates the app, from this project's published releases. Settings > Updates is hidden then, so there aren't two updaters.

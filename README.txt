@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.10 (December 2026)
+Version 1.3.11 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -31,8 +31,8 @@ What you get
 - Profiles, so each person has their own Xbox sign-in and settings.
 - Optional: your cloud games in EmulationStation's own game list, with
   3D boxes.
-- Three shortcuts in F1 > Applications: Xbox Cloud Gaming, Xbox Cloud
-  Gaming Settings, and Xbox Cloud Gaming Uninstaller.
+- Two shortcuts in F1 > Applications: Xbox Cloud Gaming and Xbox Cloud
+  Gaming Settings. Uninstalling is in the app's Settings.
 - The app's screens in 18 languages; by default it follows the system's
   language (Batocera's or HippOS's).
 
@@ -555,8 +555,9 @@ so in the log.
 Uninstall
 ---------
 Installed from BUA: use BUA's own Uninstall (Game Utilities > Xbox
-Cloud Gaming); F1 has no uninstaller then. Otherwise:
-F1 > Applications > Xbox Cloud Gaming Uninstaller, or:
+Cloud Gaming). Otherwise: in the app, Settings > Help and maintenance >
+Uninstall Xbox Cloud Gaming (it asks what to keep, then closes the app
+and removes it), or:
   bash /userdata/system/add-ons/xcloud/uninstall.sh
 It asks first (and asks for the PIN when a child's profile exists).
 - You can keep everyone's sign-ins, profiles and settings for a
@@ -606,6 +607,17 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.11
+--------------------
+- The F1 > Applications uninstaller is gone, to cut clutter: F1 now has
+  just Xbox Cloud Gaming and Xbox Cloud Gaming Settings. Uninstalling
+  moved into the app: Settings > Help and maintenance > Uninstall Xbox
+  Cloud Gaming. It asks what to keep (everything, the settings only,
+  or nothing), asks for the adult PIN first when a child's or teen's
+  profile is set up, then closes the app and removes it.
+- Installed from BUA, uninstalling stays with BUA's Uninstall, and the
+  Settings row isn't shown.
 
 What's new in 1.3.10
 --------------------

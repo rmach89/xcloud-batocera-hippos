@@ -735,7 +735,7 @@ function settingsHtml() {
     'winT', 'winHelp', 'version', 'resT', 'resAuto', 'res1080', 'resHq', 'res1440', 'resHelpAuto', 'resHelp1080', 'resHelpHq', 'resHelp1440',
     'secAcct', 'secGen', 'secStream', 'secPic', 'secPad', 'secBato', 'secHelp', 'autoH',
     'gpuT', 'gpuHelp', 'shT', 'shHelp', 'clT', 'clHelp', 'ctT', 'saT', 'brT', 'picHelp', 'shLow', 'shMed', 'shHigh', 'statsT', 'statsHelp', 'vibT', 'vibHelp', 'introSound', 'introSoundHelp', 'muted',
-    'updT', 'updHelp', 'updBtn', 'updChecking', 'updNone', 'updGetting', 'updDone', 'updFail',
+    'unT', 'unHelp', 'unBtn', 'updT', 'updHelp', 'updBtn', 'updChecking', 'updNone', 'updGetting', 'updDone', 'updFail',
     'ctrlT', 'ctrlHelp', 'ctrlBtn', 'ctrlBack', 'soeT', 'soeHelp', 'profT', 'profHelp', 'profHelpNone', 'profBtn', 'glT', 'glOff', 'glAll', 'glFree', 'glPick', 'glHelpOff', 'glHelpAll', 'glHelpFree', 'glHelpPick', 'glCount', 'gpT', 'gpOnly', 'glBusy', 'g3dT', 'g3dHelp', 'logsT', 'logsHelp', 'logsBtn', 'logsBusy', 'logsDone', 'logsFail', 'cacheT', 'cacheHelp', 'cacheBtn', 'cacheBusy', 'cacheDone',
     'unlockT', 'unlockHelp', 'unlockEu', 'boostT', 'boostHelp', 'socialT', 'socialHelp', 'ipv6T', 'ipv6Help', 'micT', 'micHelp', 'waitT', 'waitHelp', 'touchT', 'touchHelp',
     'secDash', 'upT', 'upHelp', 'utT', 'utHelp', 'utScreen', 'usT', 'usHelp', 'cleanT', 'cleanHelp', 'steadyT', 'steadyHelp', 'pgT', 'pgHelp', 'splitT', 'splitHelp', 'splitN', 'remT', 'remHelp', 'replayT', 'replayHelp', 'aliveT', 'aliveHelp', 'reconT', 'reconHelp',
@@ -774,6 +774,7 @@ function settingsHtml() {
   const ICON_RELOAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.65 6.35A7.96 7.96 0 0 0 12 4a8 8 0 1 0 7.75 10h-2.08A6 6 0 1 1 12 6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>';
   const ICON_PAD = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M7.5 6h9a5.5 5.5 0 0 1 5.3 7l-1.2 4.3a2.4 2.4 0 0 1-4.1 1L14.3 16H9.7l-2.2 2.3a2.4 2.4 0 0 1-4.1-1L2.2 13A5.5 5.5 0 0 1 7.5 6zM7 9v1.5H5.5v2H7V14h2v-1.5h1.5v-2H9V9H7zm8.5.2a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2zm2 2.3a1.1 1.1 0 1 0 0 2.2 1.1 1.1 0 0 0 0-2.2z"/></svg>';
   const ICON_UPDATE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M11 4h2v9.2l3.6-3.6L18 11l-6 6-6-6 1.4-1.4 3.6 3.6V4zM5 18h14v2H5z"/></svg>';
+  const ICON_UNINSTALL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zm-3 6h12l-1 12H7L6 9zm4 2v8h2v-8h-2zm3 0v8h2v-8h-2z"/></svg>';
   const ICON_LOGS = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M6 2h8l6 6v12a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2zm7 1.5V9h5.5L13 3.5zM7 12v2h10v-2H7zm0 4v2h7v-2H7z"/></svg>';
   const ICON_CACHE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 3h6l1 2h4v2H4V5h4l1-2zM6 8h12l-1 13H7L6 8zm4 3v7h1.5v-7H10zm2.5 0v7H14v-7h-1.5z"/></svg>';
   const ICON_USER = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M9 4a4 4 0 1 1 0 8 4 4 0 0 1 0-8zm0 10c4 0 7 2 7 4.5V20H2v-1.5C2 16 5 14 9 14zm8.5-9.5a3.2 3.2 0 1 1 0 6.4 3.2 3.2 0 0 1 0-6.4zM18 13c3 .3 5 1.9 5 4V19h-5v-.5c0-2-1-3.6-2.6-4.6.8-.6 1.6-.9 2.6-.9z"/></svg>';
@@ -1095,6 +1096,10 @@ function settingsHtml() {
     <div><div class="label" data-k="updT"></div><div class="help" id="upd-help"></div></div>
     <span class="chip" id="upd-chip">${ICON_UPDATE} <span id="upd"></span></span>
   </div>
+  <div class="row" id="row-uninstall">
+    <div><div class="label" data-k="unT"></div><div class="help" data-k="unHelp"></div></div>
+    <span class="chip">${ICON_UNINSTALL} <span data-k="unBtn"></span></span>
+  </div>
   </div>
   <div class="cpanel" id="controls">
     <div class="clist" id="clist"></div>
@@ -1130,9 +1135,9 @@ function settingsHtml() {
       .concat(['row-controls', 'row-vib', 'row-pad'].concat(padId() ? ['row-dz', 'row-pvib', 'row-swap'] : []).concat(['row-touch', 'row-batt', 'row-split']).concat(S.split ? ['row-rem'] : []))
       .concat(['row-social', 'row-wait', 'row-splash', 'row-fb', 'row-anim', 'row-ana'])
       .concat(['row-glist'].concat(S.game && GL[gi] === 'picked' ? ['row-gpick'] : []).concat(GL[gi] !== 'off' ? ['row-g3d'] : []))
-      .concat(S.reload ? ['row-reload'] : []).concat(['row-cache', 'row-logs', 'row-backup', 'row-restore'].concat(S.bua ? [] : ['row-update']).concat(['buttons']));
+      .concat(S.reload ? ['row-reload'] : []).concat(['row-cache', 'row-logs', 'row-backup', 'row-restore'].concat(S.bua ? [] : ['row-update', 'row-uninstall']).concat(['buttons']));
     LAST = rows.length - 1;
-    ['row-gpick', 'row-g3d', 'row-ut', 'row-us', 'row-rem', 'row-update'].forEach(function (id) { document.getElementById(id).style.display = rows.indexOf(id) >= 0 ? 'flex' : 'none'; });
+    ['row-gpick', 'row-g3d', 'row-ut', 'row-us', 'row-rem', 'row-update', 'row-uninstall'].forEach(function (id) { document.getElementById(id).style.display = rows.indexOf(id) >= 0 ? 'flex' : 'none'; });
   }
   var copen = false;   // the Controls list is showing
   var row = 0, btn = 0, sent = false, confirmUntil = 0, confirmTimer = null;
@@ -1534,6 +1539,7 @@ function settingsHtml() {
     if (r === 'row-cache') { clearCache(); return; }
     if (r === 'row-logs') { saveLogs(); return; }
     if (r === 'row-update') { update(); return; }
+    if (r === 'row-uninstall') { location.href = '${ACTION_PREFIX}settings-uninstall'; return; }
     if (r === 'row-net') { netTest(); return; }
     if (r === 'row-low') { lowPower(); return; }
     if (r === 'row-backup') { backup(); return; }
@@ -1603,6 +1609,7 @@ function settingsHtml() {
   $('row-signout').addEventListener('click', function () { row = rowOf('row-signout'); signOut(); });
   $('row-cache').addEventListener('click', function () { row = rowOf('row-cache'); render(); clearCache(); });
   $('row-logs').addEventListener('click', function () { row = rowOf('row-logs'); render(); saveLogs(); });
+  $('row-uninstall').addEventListener('click', function () { row = rowOf('row-uninstall'); render(); location.href = '${ACTION_PREFIX}settings-uninstall'; });
   $('row-user').addEventListener('click', function () { row = rowOf('row-user'); render(); location.href = '${ACTION_PREFIX}settings-profiles'; });
   $('row-controls').addEventListener('click', function () { row = rowOf('row-controls'); openControls(); });
   $('row-update').addEventListener('click', function () { row = rowOf('row-update'); render(); update(); });
@@ -1868,7 +1875,7 @@ function pinHtml(pend) {
   const create = pend.kind === 'create';
   const title = create ? T('pinCreate') : T('pinTitle');
   const sub = create ? T('pinCreateHelp') : pend.kind === 'add' || pend.kind === 'addperson' ? T('pinForAdd') : pend.kind === 'remove' ? T('pinForRemove', { name: profileName(p) })
-    : pend.kind === 'settings' ? T('pinForSettings') : T('pinFor', { name: profileName(p) });
+    : pend.kind === 'settings' ? T('pinForSettings') : pend.kind === 'uninstall' ? T('pinForUninstall') : T('pinFor', { name: profileName(p) });
   const S = { create, T: { again: T('pinAgain'), mismatch: T('pinMismatch'), wrong: T('pinWrong'), hint: create ? T('pinHintCreate') : T('pinHint'), forgot: create ? '' : T('pinForgot') } };
   return `<!doctype html>
 <html lang="${L}"><head><meta charset="utf-8"><title>Xbox Cloud Gaming</title>
@@ -2216,6 +2223,7 @@ function profileAction(wc, action, q) {
     else if (pend.kind === 'add') addProfile(wc);
     else if (pend.kind === 'remove') removeProfile(wc, pend.id);
     else if (pend.kind === 'settings') { unlockedId = pend.id; openSettings(wc, 'exit'); }
+    else if (pend.kind === 'uninstall') showUninstall(wc, String(q.get('code') || ''));
     else if (pend.kind === 'move') { unlockedId = pend.id; closePrompt(); moveSignIn(profiles.byId(pend.id), pend.person); }
     else if (pend.kind === 'addperson') { closePrompt(); setupAnswer('yes', pend.person, true); }
     return true;
@@ -2231,6 +2239,7 @@ function profileAction(wc, action, q) {
       // made while adding or removing a profile: that goes ahead now
       if (pend && pend.next && pend.next.kind === 'add') { addProfile(wc); return true; }
       if (pend && pend.next && pend.next.kind === 'remove') { removeProfile(wc, pend.next.id); return true; }
+      if (pend && pend.next && pend.next.kind === 'uninstall') { showUninstall(wc, code); return true; }
       if (curProfile && !isMinor(curProfile)) unlockedId = curProfile.id;
     }
     closePrompt();
@@ -2240,6 +2249,7 @@ function profileAction(wc, action, q) {
     const pend = pinPending;
     pinPending = null;
     if (pend && pend.kind === 'settings') { fastExit('PIN not entered'); return true; }
+    if (pend && (pend.kind === 'uninstall' || (pend.next && pend.next.kind === 'uninstall'))) { log('uninstall: PIN not entered'); openSettings(wc, settingsReturn); return true; }
     if (pend && pend.kind === 'create') {
       // a child or teen plays here: the PIN can't be put off
       if (pend.then || pend.next) { log('PIN not made: back to "who\'s playing?"'); showPicker(wc, pickerReturn); return true; }
@@ -3016,6 +3026,8 @@ function handleAction(wc, url) {
   }
   else if (action === 'settings-clear-cache') clearAppCache(wc);
   else if (action === 'settings-logs') saveSupportLogs(wc);
+  else if (action === 'settings-uninstall') startUninstall(wc);
+  else if (action === 'uninstall-choice') uninstallChoice(wc, u.searchParams.get('keep'));
   else if (action === 'settings-backup') makeBackup(wc);
   else if (action === 'settings-restore') restoreBackup(wc, u.searchParams.get('f'));
   else if (/^settings-update-/.test(action) && BUA_INSTALL) log(`${action} ignored: installed from BUA, whose Updater updates it`);
@@ -3180,6 +3192,89 @@ function cardHtml(kind) {
     if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'ArrowLeft' || k === 'ArrowUp') cur = (cur + 1) % bs.length;
     else if (k === 'Enter' || k === ' ' || k === 'NumpadEnter') { go(bs[cur].getAttribute('data-a')); return; }
     else if (k === 'Escape' || k === 'Backspace') { go(bs[bs.length - 1].getAttribute('data-a')); return; }
+    else return;
+    e.preventDefault(); render();
+  });
+  render();
+})();
+</script></body></html>`;
+}
+
+// ---------- Uninstall (Settings > Help and maintenance) ----------
+// Replaces the F1 uninstaller. Asks what to keep, then closes the app and runs
+// uninstall.sh in the background (it removes the folder the app runs from).
+// When a child's or teen's profile is set up, the adult PIN comes first, and
+// uninstall.sh checks it again. Installed from BUA, BUA's Uninstall does this
+// and the row isn't shown.
+let uninstallPin = '';
+function startUninstall(wc) {
+  if (BUA_INSTALL) { log('uninstall ignored: installed from BUA, whose Uninstall removes it'); return; }
+  uninstallPin = '';
+  if (minorsHere()) {
+    if (!profiles.hasPin) { showPin(wc, { kind: 'create', next: { kind: 'uninstall' } }); return; }
+    showPin(wc, { kind: 'uninstall' });
+    return;
+  }
+  showUninstall(wc, '');
+}
+function showUninstall(wc, pin) {
+  uninstallPin = pin || '';
+  log('uninstall: asking what to keep');
+  showAppPage(wc, 'xcloud-uninstall.html', uninstallHtml());
+}
+function uninstallChoice(wc, keep) {
+  if (!/^[123]$/.test(String(keep))) { log('uninstall: cancelled'); uninstallPin = ''; openSettings(wc, settingsReturn); return; }
+  const script = path.join(HOME, 'uninstall.sh');
+  if (!fs.existsSync(script)) { log(`uninstall: ${script} not found`); openSettings(wc, settingsReturn); return; }
+  log(`uninstall: starting (keep ${{ 1: 'everything', 2: 'the settings', 3: 'nothing' }[keep]}); the app closes first`);
+  try {
+    const { spawn } = require('child_process');
+    const logFile = path.join(path.dirname(process.env.XCLOUD_APP_LOG || '/userdata/system/logs/xcloud-app.log'), 'xcloud-install.log');
+    const fd = fs.openSync(logFile, 'a');
+    // a moment's wait, so the app is gone before its folder is
+    const child = spawn('bash', ['-c', 'sleep 3; exec bash "$0" "$@"', script, '--from-app', `--keep=${keep}`],
+      { detached: true, stdio: ['ignore', fd, fd], env: Object.assign({}, process.env, { XCLOUD_PIN: uninstallPin }) });
+    child.unref();
+  } catch (e) { log(`uninstall: couldn't start (${e.message})`); openSettings(wc, settingsReturn); return; }
+  uninstallPin = '';
+  fastExit('uninstalling');
+}
+function uninstallHtml() {
+  const L = cfg.language;
+  const T = k => i18n.t(L, k).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+  const btns = [['1', T('unKeepAll'), true], ['2', T('unKeepSettings'), false], ['3', T('unKeepNone'), false], ['cancel', T('cancel'), false]];
+  return `<!doctype html>
+<html lang="${L}"><head><meta charset="utf-8"><title>Xbox Cloud Gaming</title>
+<style>
+  ${i18n.FONT_CSS}${PAGE_CSS}
+  .card{max-width:900px}
+  h1{margin-bottom:14px}
+  .q{font-size:23px;line-height:1.45;margin:0 0 28px;color:#ddd}
+  .col{display:flex;flex-direction:column;gap:14px;align-items:stretch;max-width:640px;margin:0 auto}
+  .b{border-radius:10px;padding:15px 26px;font-size:21px;font-weight:600;background:#262626;color:#ddd;border:3px solid #555;text-align:left}
+  .b.red{border-color:#a4262c}
+  .b.on{outline:4px solid #fff;outline-offset:3px;background:#2e2e2e}
+  .hint{margin-top:22px;font-size:16px;color:#999}
+</style></head><body>
+<div class="card" data-card="uninstall">
+  <h1>${T('unQT')}</h1>
+  <p class="q">${T('unQ')}</p>
+  <div class="col">${btns.map(([a, t]) => `<button class="b${a === '3' ? ' red' : ''}" data-a="${a}">${t}</button>`).join('')}</div>
+  <div class="hint">${T('unHint')}</div>
+</div>
+<script>
+(function () {
+  var P = '${ACTION_PREFIX}';
+  var bs = Array.prototype.slice.call(document.querySelectorAll('.b')), cur = 0, sent = false;
+  function go(a) { if (sent) return; sent = true; location.href = P + 'uninstall-choice?keep=' + a; }
+  function render() { bs.forEach(function (b, i) { b.classList.toggle('on', i === cur); }); }
+  bs.forEach(function (b, i) { b.addEventListener('click', function () { cur = i; go(b.getAttribute('data-a')); }); });
+  window.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'Tab') cur = (cur + 1) % bs.length;
+    else if (k === 'ArrowUp' || k === 'ArrowLeft') cur = (cur + bs.length - 1) % bs.length;
+    else if (k === 'Enter' || k === ' ' || k === 'NumpadEnter') { go(bs[cur].getAttribute('data-a')); return; }
+    else if (k === 'Escape' || k === 'Backspace') { go('cancel'); return; }
     else return;
     e.preventDefault(); render();
   });
