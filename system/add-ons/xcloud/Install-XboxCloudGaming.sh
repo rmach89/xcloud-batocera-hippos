@@ -276,6 +276,11 @@ if [ ! -f "$ES/es_systems_xcloud.cfg" ] || [ ! -x "$FILES/Launch-XboxCloudGaming
     echo "Install failed: the system file, launcher or placeholder is missing."
     exit 1
 fi
+# the app's two entries in the game list, unless Settings hides them
+# (Settings > EmulationStation game list); both stay when it can't tell
+XCLOUD_HOME="$FILES" XCLOUD_ROMS="$ROMS" XCLOUD_ENTRIES_WAIT=0 XCLOUD_APP_LOG=/dev/null \
+    python3 "$FILES/Sync-GameList.py" entries >/dev/null 2>&1 || true
+rm -f /tmp/xcloud-gamelist-changed
 
 # download and set up the newest browser engine (Electron), replacing an
 # older one from an earlier install. If there's no internet right now, the

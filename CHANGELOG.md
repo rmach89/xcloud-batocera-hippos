@@ -2,6 +2,12 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.12
+
+- Settings > EmulationStation game list has two new switches: Show "Xbox Cloud Gaming" and Show "Xbox Cloud Gaming Settings". Both are on by default, as before. Turned off, that entry leaves the game list, and updates and reinstalls keep the choice. "Xbox Cloud Gaming" stays while no games are listed, because EmulationStation hides a system with nothing in it.
+- With the game list Off, the Settings entry now stays in the list too.
+- New texts in English only for now.
+
 ## 1.3.11
 
 - The F1 > Applications uninstaller is gone, to cut clutter: F1 now has just Xbox Cloud Gaming and Xbox Cloud Gaming Settings. Uninstalling moved into the app: Settings > Help and maintenance > Uninstall Xbox Cloud Gaming. It asks what to keep (everything, the settings only, or nothing), asks for the adult PIN first when a child's or teen's profile is set up, then closes the app and removes it.

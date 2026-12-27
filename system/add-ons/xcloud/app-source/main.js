@@ -95,6 +95,8 @@ const DEFAULTS = {
   small_screen_zoom: true,   // screens smaller than 1000x720 (R36S, 640x480): the app's pages scaled to fit, Xbox zoomed out a little
   game_list: 'off',          // EmulationStation's Xbox Cloud list: 'off' (just the app), 'all' cloud games, 'free' (free with ads) or 'picked' ones
   game_list_3d: false,       // the games' pictures in that list: 3D cases instead of the flat box art
+  list_app_entry: true,      // "Xbox Cloud Gaming" in that list (kept anyway while no games are listed)
+  list_settings_entry: true, // "Xbox Cloud Gaming Settings" in that list
   sign_out_on_exit: false,   // sign out of Xbox every time the app closes
   gpu_acceleration: false
 };
@@ -735,7 +737,7 @@ function settingsHtml() {
     'winT', 'winHelp', 'version', 'resT', 'resAuto', 'res1080', 'resHq', 'res1440', 'resHelpAuto', 'resHelp1080', 'resHelpHq', 'resHelp1440',
     'secAcct', 'secGen', 'secStream', 'secPic', 'secPad', 'secBato', 'secHelp', 'autoH',
     'gpuT', 'gpuHelp', 'shT', 'shHelp', 'clT', 'clHelp', 'ctT', 'saT', 'brT', 'picHelp', 'shLow', 'shMed', 'shHigh', 'statsT', 'statsHelp', 'vibT', 'vibHelp', 'introSound', 'introSoundHelp', 'muted',
-    'unT', 'unHelp', 'unBtn', 'updT', 'updHelp', 'updBtn', 'updChecking', 'updNone', 'updGetting', 'updDone', 'updFail',
+    'unT', 'unHelp', 'unBtn', 'geAppT', 'geAppHelp', 'geSetT', 'geSetHelp', 'updT', 'updHelp', 'updBtn', 'updChecking', 'updNone', 'updGetting', 'updDone', 'updFail',
     'ctrlT', 'ctrlHelp', 'ctrlBtn', 'ctrlBack', 'soeT', 'soeHelp', 'profT', 'profHelp', 'profHelpNone', 'profBtn', 'glT', 'glOff', 'glAll', 'glFree', 'glPick', 'glHelpOff', 'glHelpAll', 'glHelpFree', 'glHelpPick', 'glCount', 'gpT', 'gpOnly', 'glBusy', 'g3dT', 'g3dHelp', 'logsT', 'logsHelp', 'logsBtn', 'logsBusy', 'logsDone', 'logsFail', 'cacheT', 'cacheHelp', 'cacheBtn', 'cacheBusy', 'cacheDone',
     'unlockT', 'unlockHelp', 'unlockEu', 'boostT', 'boostHelp', 'socialT', 'socialHelp', 'ipv6T', 'ipv6Help', 'micT', 'micHelp', 'waitT', 'waitHelp', 'touchT', 'touchHelp',
     'secDash', 'upT', 'upHelp', 'utT', 'utHelp', 'utScreen', 'usT', 'usHelp', 'cleanT', 'cleanHelp', 'steadyT', 'steadyHelp', 'pgT', 'pgHelp', 'splitT', 'splitHelp', 'splitN', 'remT', 'remHelp', 'replayT', 'replayHelp', 'aliveT', 'aliveHelp', 'reconT', 'reconHelp',
@@ -763,7 +765,7 @@ function settingsHtml() {
     rem: cfg.split_remember, replay: cfg.replay, alive: cfg.keep_alive, recon: cfg.auto_reconnect, batt: batteries(), net: null, splash: cfg.skip_splash, fb: cfg.no_feedback, anim: cfg.reduce_anim, ana: cfg.no_analytics,
     ivol: cfg.intro_volume, imute: cfg.intro_muted,
     engine: process.versions.electron, appv: VERSION, upd,
-    glist: cfg.game_list, g3d: !!cfg.game_list_3d, glCount: glState().mode === cfg.game_list ? (glState().count || 0) : 0, glBusy: !!glRun, glPct,
+    glist: cfg.game_list, g3d: !!cfg.game_list_3d, gapp: cfg.list_app_entry !== false, gset: cfg.list_settings_entry !== false, glCount: glState().mode === cfg.game_list ? (glState().count || 0) : 0, glBusy: !!glRun, glPct,
     game: pageGame(), gpicked: !!(pageGame() && pickedGames().some(g => g.id === pageGame().id)),
     reload: !SETTINGS_MODE,  // Reload dashboard only when the dashboard is open (not from the F1 shortcut)
     bua: BUA_INSTALL,        // installed from BUA: no Updates row (BUA's Updater does it)
@@ -1071,6 +1073,14 @@ function settingsHtml() {
     <div><div class="label" data-k="g3dT"></div><div class="help" data-k="g3dHelp"></div></div>
     <div class="picker"><span class="state" id="g3d-state"></span><span class="toggle" id="g3d"></span></div>
   </div>
+  <div class="row" id="row-gapp">
+    <div><div class="label" data-k="geAppT"></div><div class="help" data-k="geAppHelp"></div></div>
+    <div class="picker"><span class="state" id="gapp-state"></span><span class="toggle" id="gapp"></span></div>
+  </div>
+  <div class="row" id="row-gset">
+    <div><div class="label" data-k="geSetT"></div><div class="help" data-k="geSetHelp"></div></div>
+    <div class="picker"><span class="state" id="gset-state"></span><span class="toggle" id="gset"></span></div>
+  </div>
   <div class="sec" data-k="secHelp"></div>
   <div class="row" id="row-reload" style="display:${state.reload ? 'flex' : 'none'}">
     <div><div class="label" data-k="reloadT"></div><div class="help" data-k="reloadHelp"></div></div>
@@ -1134,7 +1144,7 @@ function settingsHtml() {
       .concat(['row-sharpen'].concat(S.x64 ? ['row-up'].concat(S.up ? ['row-ut', 'row-us'] : []) : []).concat(['row-clean', 'row-clarity', 'row-ct', 'row-sa', 'row-br', 'row-pg']))
       .concat(['row-controls', 'row-vib', 'row-pad'].concat(padId() ? ['row-dz', 'row-pvib', 'row-swap'] : []).concat(['row-touch', 'row-batt', 'row-split']).concat(S.split ? ['row-rem'] : []))
       .concat(['row-social', 'row-wait', 'row-splash', 'row-fb', 'row-anim', 'row-ana'])
-      .concat(['row-glist'].concat(S.game && GL[gi] === 'picked' ? ['row-gpick'] : []).concat(GL[gi] !== 'off' ? ['row-g3d'] : []))
+      .concat(['row-glist'].concat(S.game && GL[gi] === 'picked' ? ['row-gpick'] : []).concat(GL[gi] !== 'off' ? ['row-g3d'] : []).concat(['row-gapp', 'row-gset']))
       .concat(S.reload ? ['row-reload'] : []).concat(['row-cache', 'row-logs', 'row-backup', 'row-restore'].concat(S.bua ? [] : ['row-update', 'row-uninstall']).concat(['buttons']));
     LAST = rows.length - 1;
     ['row-gpick', 'row-g3d', 'row-ut', 'row-us', 'row-rem', 'row-update', 'row-uninstall'].forEach(function (id) { document.getElementById(id).style.display = rows.indexOf(id) >= 0 ? 'flex' : 'none'; });
@@ -1247,6 +1257,10 @@ function settingsHtml() {
     }
     $('g3d').className = 'toggle' + (S.g3d ? ' yes' : '');
     $('g3d-state').textContent = S.g3d ? tx('on') : tx('off');
+    $('gapp').className = 'toggle' + (S.gapp ? ' yes' : '');
+    $('gapp-state').textContent = S.gapp ? tx('on') : tx('off');
+    $('gset').className = 'toggle' + (S.gset ? ' yes' : '');
+    $('gset-state').textContent = S.gset ? tx('on') : tx('off');
     $('intro').textContent = tx({ always: 'introAlways', daily: 'introDaily', off: 'introOff' }[INTRO[ii]]);
     $('ibar').style.width = S.ivol + '%';
     $('ibar').parentNode.className = 'bar' + (S.imute ? ' off' : '');
@@ -1424,7 +1438,7 @@ function settingsHtml() {
        '&ut=' + S.ut + '&us=' + S.us + '&clean=' + (S.clean ? 1 : 0) + '&steady=' + (S.steady ? 1 : 0) + '&pg=' + (S.pg ? 1 : 0) + '&split=' + S.split +
        '&rem=' + (S.rem ? 1 : 0) + '&replay=' + (S.replay ? 1 : 0) + '&alive=' + (S.alive ? 1 : 0) + '&recon=' + (S.recon ? 1 : 0) +
        '&pads=' + encodeURIComponent(JSON.stringify(S.pads)) +
-       '&ivol=' + S.ivol + '&imute=' + (S.imute ? 1 : 0) + '&vmute=' + (S.vmute ? 1 : 0) + '&soe=' + (S.soe ? 1 : 0) + '&glist=' + GL[gi] + '&g3d=' + (S.g3d ? 1 : 0) +
+       '&ivol=' + S.ivol + '&imute=' + (S.imute ? 1 : 0) + '&vmute=' + (S.vmute ? 1 : 0) + '&soe=' + (S.soe ? 1 : 0) + '&glist=' + GL[gi] + '&g3d=' + (S.g3d ? 1 : 0) + '&gapp=' + (S.gapp ? 1 : 0) + '&gset=' + (S.gset ? 1 : 0) +
          (S.game ? '&gid=' + S.game.id + '&gslug=' + encodeURIComponent(S.game.slug) + '&gpick=' + (S.gpicked ? 1 : 0) : ''));
   }
   function cancel() { go('settings-cancel'); }
@@ -1483,6 +1497,8 @@ function settingsHtml() {
     else if (r === 'row-highlight') S.highlight = !S.highlight;
     else if (r === 'row-soe') S.soe = !S.soe;
     else if (r === 'row-g3d') S.g3d = !S.g3d;
+    else if (r === 'row-gapp') S.gapp = !S.gapp;
+    else if (r === 'row-gset') S.gset = !S.gset;
     else if (r === 'row-glist') { gi = (gi + step + GL.length) % GL.length; buildRows(); row = rows.indexOf('row-glist'); }
     else if (r === 'row-gpick') { if (GL[gi] === 'picked') S.gpicked = !S.gpicked; }
     else if (r === 'row-intro') ii = (ii + step + INTRO.length) % INTRO.length;
@@ -1602,7 +1618,7 @@ function settingsHtml() {
   ['row-region', 'row-language', 'row-volume', 'row-intro', 'row-glist', 'row-res', 'row-sharpen', 'row-vib', 'row-ct', 'row-sa', 'row-br', 'row-unlock', 'row-boost', 'row-ut', 'row-us', 'row-split'].forEach(function (id) {
     $(id).addEventListener('click', function () { row = rowOf(id); render(); });
   });
-  ['row-highlight', 'row-windows', 'row-gpu', 'row-clarity', 'row-stats', 'row-soe', 'row-gpick', 'row-g3d', 'row-social', 'row-ipv6', 'row-mic', 'row-wait', 'row-touch', 'row-up', 'row-splash', 'row-fb', 'row-anim', 'row-ana', 'row-clean', 'row-steady', 'row-pg', 'row-rem', 'row-replay', 'row-alive', 'row-recon'].forEach(function (id) {
+  ['row-highlight', 'row-windows', 'row-gpu', 'row-clarity', 'row-stats', 'row-soe', 'row-gpick', 'row-g3d', 'row-gapp', 'row-gset', 'row-social', 'row-ipv6', 'row-mic', 'row-wait', 'row-touch', 'row-up', 'row-splash', 'row-fb', 'row-anim', 'row-ana', 'row-clean', 'row-steady', 'row-pg', 'row-rem', 'row-replay', 'row-alive', 'row-recon'].forEach(function (id) {
     $(id).addEventListener('click', function () { row = rowOf(id); change(1); });
   });
   $('row-reload').addEventListener('click', function () { row = rowOf('row-reload'); render(); reload(); });
@@ -2987,6 +3003,7 @@ function handleAction(wc, url) {
     applyStreamOptions(mainWin && mainWin.webContents);
     try { mainWin && mainWin.webContents.send('xcloud-touch', cfg.touch_controller); } catch (e) { /* ignore */ }
     try { mainWin && mainWin.webContents.send('xcloud-replay', cfg.replay); } catch (e) { /* ignore */ }
+    if (q.has('gapp') || q.has('gset')) saveListEntries(q);
     if (q.has('glist')) saveGameList(q);
     // the new volume (or mute) takes effect straight away
     for (const w of BrowserWindow.getAllWindows ? BrowserWindow.getAllWindows() : []) {
@@ -3625,6 +3642,25 @@ function pickTipHtml() {
 </script></body></html>`;
 }
 // Settings saved: the choice is for the whole machine (config.json)
+// Settings > EmulationStation game list > Show "Xbox Cloud Gaming" / "Xbox Cloud
+// Gaming Settings": saved, then Sync-GameList.py adds or removes just those two
+// entries (EmulationStation reloads its games once the app closes)
+function saveListEntries(q) {
+  const app = q.has('gapp') ? q.get('gapp') === '1' : cfg.list_app_entry !== false;
+  const set = q.has('gset') ? q.get('gset') === '1' : cfg.list_settings_entry !== false;
+  if (app === (cfg.list_app_entry !== false) && set === (cfg.list_settings_entry !== false)) return;
+  cfg.list_app_entry = app; cfg.list_settings_entry = set;
+  let obj = {};
+  try { obj = JSON.parse(fs.readFileSync(CONFIG, 'utf8')); } catch (e) { obj = {}; }
+  obj.list_app_entry = app; obj.list_settings_entry = set;
+  try { fs.writeFileSync(CONFIG, JSON.stringify(obj, null, 2) + '\n'); } catch (e) { log(`could not save settings: ${e.message}`); return; }
+  log(`Batocera game list: "Xbox Cloud Gaming" ${app ? 'shown' : 'hidden'}, "Xbox Cloud Gaming Settings" ${set ? 'shown' : 'hidden'}`);
+  try {
+    const { spawn } = require('child_process');
+    spawn('python3', [SYNC_GAMELIST, 'entries'], { env: Object.assign({}, process.env, { XCLOUD_HOME: HOME, XCLOUD_APP_LOG: LOG }), stdio: 'ignore', detached: true }).unref();
+  } catch (e) { log(`Batocera game list: ${e.message}`); }
+}
+
 function saveGameList(q) {
   const mode = String(q.get('glist') || '');
   if (!['off', 'all', 'free', 'picked'].includes(mode)) return;
