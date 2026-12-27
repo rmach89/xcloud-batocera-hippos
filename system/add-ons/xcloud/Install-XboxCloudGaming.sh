@@ -48,7 +48,7 @@ fi
 
 # make sure the package files were copied over
 missing=""
-for f in xcloud.png xcloud-apply-update.sh xcloud-icon.png xcloud-uninstall-icon.png xcloud-settings-icon.png xcloud1.png es_systems_xcloud.cfg gamelist.xml Launch-XboxCloudGaming.sh Run-App.sh Return-To-Carousel.py uninstall.sh Uninstall-From-Menu.sh Build-Runtime.py Sync-GameList.py gamebox3d.py xcloud-service.sh xcloud-theme-art.sh config.json app.asar launchsingle/launchsingle-arm.sh launchsingle/launchsingle-launch.sh; do
+for f in xcloud.png xcloud-apply-update.sh xcloud-icon.png xcloud-settings-icon.png xcloud1.png es_systems_xcloud.cfg gamelist.xml Launch-XboxCloudGaming.sh Run-App.sh Return-To-Carousel.py uninstall.sh Build-Runtime.py Sync-GameList.py gamebox3d.py xcloud-service.sh xcloud-theme-art.sh config.json app.asar launchsingle/launchsingle-arm.sh launchsingle/launchsingle-launch.sh; do
     [ -s "$FILES/$f" ] || missing="$missing $f"
 done
 if [ -n "$missing" ]; then
@@ -60,10 +60,10 @@ fi
 mkdir -p "$ES" "$ROMS/images" || { echo "Install failed: could not create folders."; exit 1; }
 
 # strip any Windows line endings picked up while copying, then set permissions
-for f in es_systems_xcloud.cfg gamelist.xml xcloud-apply-update.sh Launch-XboxCloudGaming.sh Run-App.sh Return-To-Carousel.py uninstall.sh Uninstall-From-Menu.sh Build-Runtime.py Sync-GameList.py gamebox3d.py xcloud-service.sh xcloud-theme-art.sh config.json launchsingle/launchsingle-arm.sh launchsingle/launchsingle-launch.sh; do
+for f in es_systems_xcloud.cfg gamelist.xml xcloud-apply-update.sh Launch-XboxCloudGaming.sh Run-App.sh Return-To-Carousel.py uninstall.sh Build-Runtime.py Sync-GameList.py gamebox3d.py xcloud-service.sh xcloud-theme-art.sh config.json launchsingle/launchsingle-arm.sh launchsingle/launchsingle-launch.sh; do
     tr -d '\r' < "$FILES/$f" > "$FILES/$f.tmp" && mv "$FILES/$f.tmp" "$FILES/$f"
 done
-chmod +x "$FILES/xcloud-service.sh" "$FILES/xcloud-theme-art.sh" "$FILES/xcloud-apply-update.sh" "$FILES/Launch-XboxCloudGaming.sh" "$FILES/Run-App.sh" "$FILES/Return-To-Carousel.py" "$FILES/uninstall.sh" "$FILES/Uninstall-From-Menu.sh" "$FILES/Build-Runtime.py" "$FILES/Sync-GameList.py"
+chmod +x "$FILES/xcloud-service.sh" "$FILES/xcloud-theme-art.sh" "$FILES/xcloud-apply-update.sh" "$FILES/Launch-XboxCloudGaming.sh" "$FILES/Run-App.sh" "$FILES/Return-To-Carousel.py" "$FILES/uninstall.sh" "$FILES/Build-Runtime.py" "$FILES/Sync-GameList.py"
 
 # --- Launch Single Game (optional: install.sh asks; XCLOUD_SINGLE_LAUNCH=yes/no) ---
 # Two EmulationStation event scripts: when you pick a system that holds
@@ -411,24 +411,10 @@ Icon=$FILES/xcloud-icon.png
 Terminal=false
 Categories=Game;batocera.linux;
 DESKTOP_EOF
-# installed from BUA: BUA's own Uninstall removes it, so no F1 uninstaller
+# two shortcuts: the app and its Settings. Uninstalling is in the app's
+# Settings (or BUA's Uninstall); older versions' F1 uninstaller goes
 SHORTCUTS="xcloud-xbox-cloud-gaming.desktop xcloud-settings.desktop"
-if [ -f "$FILES/installed-by-bua" ]; then
-    rm -f "$APPS/xcloud-uninstall.desktop" "$DESK_APPS/xcloud-uninstall.desktop" "$SYSAPPS/xcloud-uninstall.desktop"
-else
-SHORTCUTS="xcloud-xbox-cloud-gaming.desktop xcloud-uninstall.desktop xcloud-settings.desktop"
-cat > "$APPS/xcloud-uninstall.desktop" <<DESKTOP_EOF
-[Desktop Entry]
-Version=1.0
-Type=Application
-Name=Xbox Cloud Gaming Uninstaller
-Comment=Remove Xbox Cloud Gaming (asks first)
-Exec=/bin/bash $FILES/Uninstall-From-Menu.sh
-Icon=$FILES/xcloud-uninstall-icon.png
-Terminal=false
-Categories=Utility;batocera.linux;
-DESKTOP_EOF
-fi
+rm -f "$APPS/xcloud-uninstall.desktop" "$DESK_APPS/xcloud-uninstall.desktop" "$SYSAPPS/xcloud-uninstall.desktop"
 cat > "$APPS/xcloud-settings.desktop" <<DESKTOP_EOF
 [Desktop Entry]
 Version=1.0
@@ -457,13 +443,7 @@ else
 fi
 # make F1 re-read its menu
 rm -rf /userdata/system/.cache/menus
-if [ "$OS" != hippos ]; then
-    if [ -f "$FILES/installed-by-bua" ]; then
-        echo "Added \"Xbox Cloud Gaming\" and \"Xbox Cloud Gaming Settings\" to F1 > Applications (to remove it, use Uninstall in BUA)."
-    else
-        echo "Added \"Xbox Cloud Gaming\", \"Xbox Cloud Gaming Settings\" and \"Xbox Cloud Gaming Uninstaller\" to F1 > Applications."
-    fi
-fi
+[ "$OS" = hippos ] || echo "Added \"Xbox Cloud Gaming\" and \"Xbox Cloud Gaming Settings\" to F1 > Applications."
 
 # the system area forgets changes at every reboot, so
 # xcloud-service.sh links the theme art and F1 shortcuts there from
@@ -555,7 +535,7 @@ echo "Installed. Restart EmulationStation to see Xbox Cloud Gaming in the carous
 if [ -f "$FILES/installed-by-bua" ]; then
     echo "To remove it later: Uninstall in BUA (Game Utilities > Xbox Cloud Gaming)."
 else
-    echo "To remove it later: F1 > Applications > Xbox Cloud Gaming Uninstaller,"
+    echo "To remove it later: Settings > Help and maintenance > Uninstall in the app,"
     echo "or run: bash /userdata/system/add-ons/xcloud/uninstall.sh"
 fi
 

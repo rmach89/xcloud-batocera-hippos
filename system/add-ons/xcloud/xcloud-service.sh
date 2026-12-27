@@ -17,7 +17,7 @@ SYSAPPS="${XCLOUD_SYSAPPS:-/usr/share/applications}"
 MENUS="${XCLOUD_MENUS:-/userdata/system/.cache/menus}"
 LOG="${XCLOUD_BOOT_LOG:-/userdata/system/logs/xcloud-boot.log}"
 SYSTEM_AREA="${XCLOUD_SYSTEM_AREA:-/usr/}"
-SHORTCUTS="xcloud-xbox-cloud-gaming.desktop xcloud-settings.desktop xcloud-uninstall.desktop"
+SHORTCUTS="xcloud-xbox-cloud-gaming.desktop xcloud-settings.desktop"
 
 # each (link, file it points to): the shortcuts, then the theme pictures the installer placed
 pairs() {

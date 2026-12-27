@@ -7,8 +7,11 @@
 # default), the settings only (profiles removed), or nothing.
 # Add --all to remove everything without being asked:
 #     bash /userdata/system/add-ons/xcloud/uninstall.sh --all
-# The "Xbox Cloud Gaming Uninstaller" shortcut in F1 > Applications runs
-# this in a terminal window with --from-menu (waits for Enter at the end).
+# The app's Settings > Uninstall runs it in the background after closing:
+#     uninstall.sh --from-app --keep=1|2|3
+# (1 keep everything, 2 keep the settings, 3 remove everything; Launch Single
+# Game is kept). It asks nothing; when a child's or teen's profile is set up,
+# the app passes the adult PIN in XCLOUD_PIN and it's checked here too.
 # This file lives in the folder it may delete (--all), so read it whole
 # before doing anything.
 {
@@ -19,12 +22,17 @@ PORTS=$USERDATA/roms/ports
 LOGDIR=$USERDATA/system/logs
 ALL=0
 FROM_MENU=0
+FROM_APP=0
+APP_KEEP=1
 for arg in "$@"; do
     case "$arg" in
         --all) ALL=1 ;;
         --from-menu) FROM_MENU=1 ;;
+        --from-app) FROM_APP=1 ;;
+        --keep=1|--keep=2|--keep=3) APP_KEEP="${arg#--keep=}" ;;
     esac
 done
+[ "$FROM_APP" = 1 ] && echo "$(date): uninstall from the app's Settings (keep $APP_KEEP)"
 
 say() { echo "[Xbox Cloud Gaming] $*"; }
 # Run from BUA (Batocera Unofficial Add-ons): its own "dialog" shows the
@@ -79,18 +87,26 @@ if [ -d "$FILES" ] && command -v python3 >/dev/null 2>&1 && child_here; then
         say "Nothing was changed."
         finish 1
     fi
-    if [ -n "$BUA" ]; then
+    if [ "$FROM_APP" = 1 ]; then
+        # the app asked for the PIN on its own number pad
+        if pin_ok "${XCLOUD_PIN:-}"; then
+            say "PIN checked (entered in the app)."
+        else
+            say "The PIN from the app didn't match. Nothing was changed."
+            echo "$(date): uninstall from the app stopped: PIN didn't match" >> "$LOGDIR/xcloud-install.log"
+            exit 1
+        fi
+    elif [ -n "$BUA" ]; then
         # BUA can't take typed answers, so the PIN can't be entered there
         dialog --title "Xbox Cloud Gaming" --msgbox "A child's or teen's profile is set up, so removing Xbox Cloud Gaming needs the adult PIN, which can't be typed here.
 
-Use F1 > Applications > Xbox Cloud Gaming Uninstaller instead. Nothing was changed." 0 0
-        say "Needs the PIN: use F1 > Applications > Xbox Cloud Gaming Uninstaller. Nothing was changed."
+First remove the child's and teen's profiles in the app (Settings > Change user, Y twice on a profile; it asks for the PIN), then uninstall from BUA again. Nothing was changed." 0 0
+        say "Needs the PIN: remove the child's and teen's profiles in the app first, then uninstall from BUA again. Nothing was changed."
         finish 1
-    fi
-    if [ ! -t 0 ]; then
+    elif [ ! -t 0 ]; then
         say "Run this in a terminal to enter the PIN. Nothing was changed."
         finish 1
-    fi
+    else
     tries=0
     while :; do
         read -r -s -p "PIN: " code; echo
@@ -103,10 +119,13 @@ Use F1 > Applications > Xbox Cloud Gaming Uninstaller instead. Nothing was chang
         fi
         say "Wrong PIN, try again."
     done
+    fi
 fi
 
-# --- are you sure? ---
-if [ "$ALL" != 1 ] && [ -n "$BUA" ]; then
+# --- are you sure? (the app asked already) ---
+if [ "$FROM_APP" = 1 ]; then
+    :
+elif [ "$ALL" != 1 ] && [ -n "$BUA" ]; then
     dialog --title "Xbox Cloud Gaming" --yesno "You are about to remove Xbox Cloud Gaming. Are you sure?" 0 0 \
         || { say "Nothing was changed."; finish 0; }
 elif [ "$ALL" != 1 ] && [ -t 0 ]; then
@@ -207,7 +226,9 @@ rm -f "$PORTS/Install Xbox Cloud Gaming.sh" "$PORTS/Uninstall Xbox Cloud Gaming.
 #   1 keep everything   2 remove the profiles, keep the settings   3 remove everything
 if [ -d "$FILES" ]; then
     keep=1
-    if [ "$ALL" = 1 ]; then
+    if [ "$FROM_APP" = 1 ]; then
+        keep="$APP_KEEP"
+    elif [ "$ALL" = 1 ]; then
         keep=3
     elif [ -n "$BUA" ]; then
         a="$(dialog --stdout --title "Xbox Cloud Gaming" --menu "What should be kept for a later reinstall?" 0 0 0 \

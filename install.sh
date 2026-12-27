@@ -197,6 +197,8 @@ done
 # an older install kept the stand-in's source at the top of lib/, where
 # BUA's link service links every file into /usr/lib: it's in lib/src now
 rm -f "$FILES/lib/cups-stub.c"
+# the F1 uninstaller is gone (Settings > Uninstall in the app replaces it)
+rm -f "$FILES/Uninstall-From-Menu.sh" "$FILES/xcloud-uninstall-icon.png"
 # the full instructions, next to the app
 [ -f "$ROOT/README.txt" ] && cp -f "$ROOT/README.txt" "$FILES/README.txt"
 # The printing library (libcups2): Electron won't start without it, though

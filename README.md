@@ -145,13 +145,13 @@ On ARM boards that stutter, try Settings → GPU acceleration. Tried it on one o
 
 ## Uninstall
 
-F1 → Applications → **Xbox Cloud Gaming Uninstaller**, or:
+In the app: Settings → Help and maintenance → **Uninstall Xbox Cloud Gaming**. It asks what to keep (everything, the settings only, or nothing), asks for the adult PIN when a child's or teen's profile is set up, then closes the app and removes it. Or from a terminal:
 
 ```bash
 bash /userdata/system/add-ons/xcloud/uninstall.sh
 ```
 
-Installed from **BUA**? Use BUA's own Uninstall (Game Utilities → Xbox Cloud Gaming). F1 has no uninstaller then, and BUA's Updater handles updates (Settings → Updates is hidden).
+Installed from **BUA**? Use BUA's own Uninstall (Game Utilities → Xbox Cloud Gaming); the Settings row isn't shown then, and BUA's Updater handles updates (Settings → Updates is hidden).
 
 It asks before removing anything, and can keep everyone's sign-ins and profiles for a reinstall. When it's done, press Enter to exit; EmulationStation reloads by itself. To remove everything without questions, add `--all`.
 
