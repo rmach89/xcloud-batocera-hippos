@@ -111,7 +111,7 @@ In Settings: up and down to move, left and right to change, A to select, Menu to
 | Controller | The full list of controls, vibration strength, each controller's own stick dead zone, vibration and A/B X/Y swap, on-screen touch controller, controller battery, split screen (2-4 players), remember split-screen players |
 | Xbox dashboard | Disable social features, wait time on game pages, skip Xbox splash video, turn off post-game feedback, reduce animations, turn off analytics |
 | EmulationStation | The game list (Off / All cloud games / Free with ads / Games I pick), 3D game boxes |
-| Help and maintenance | Reload dashboard, clear cache, save logs for help, back up settings, restore settings, updates |
+| Help and maintenance | Reload dashboard, clear cache, send to the developer, back up settings, restore settings, updates |
 
 ## Profiles and PIN
 
@@ -195,9 +195,9 @@ MIT. See [LICENSE](LICENSE).
   - `xcloud.log`: each launch
   - `xcloud-app.log`: what happens inside the app
   - `xcloud-update.log`: updates installed from Settings
-- **Settings → Save logs for help** puts the logs and your settings into one zip in the share folder, ready to send. Gamertags are replaced, and nothing about sign-ins is included.
+- **Settings → Help and maintenance → Send to the developer** sends the app's logs to the developer as a GitHub issue, with no GitHub account needed. You see exactly what is sent first; sign-in details, gamertags, profile names, emails and IP addresses are hidden.
 - **Full documentation:** `README.txt` in the download covers every setting, the game list, profiles and troubleshooting.
-- **Problems and suggestions:** open an [issue](https://github.com/rmach89/xcloud-batocera-hippos/issues/new/choose). The bug report form asks for the "Save logs for help" zip, which is usually all that's needed to find the cause.
+- **Problems and suggestions:** open an [issue](https://github.com/rmach89/xcloud-batocera-hippos/issues/new/choose). Send to the developer opens one with the logs for you, which is usually all that's needed to find the cause.
 
 ## Credits
 

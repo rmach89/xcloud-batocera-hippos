@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.12 (December 2026)
+Version 1.3.13 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -359,10 +359,10 @@ The rows are grouped in sections:
   HELP AND MAINTENANCE
   Reload dashboard           reloads Xbox if it's stuck or blank
   Clear cache                clears stored web pages (you stay signed in)
-  Save logs for help         puts the logs and settings in one zip:
-                             /userdata/xcloud-logs-<date>-<time>.zip
-                             (gamertags are replaced; nothing about
-                             sign-ins is included)
+  Send to the developer      sends the app's logs to the developer as
+                             a GitHub issue, no GitHub account needed.
+                             You read everything first; sign-ins,
+                             gamertags, emails and addresses are hidden
   Back up settings           saves the settings, profiles (names,
                              colours, gamerpics, each one's settings, the
                              PIN's hash), per-game picture settings and
@@ -594,7 +594,13 @@ Logs in /userdata/system/logs:
   xcloud-update.log    app updates installed from Settings > Updates
                        (the checks themselves are in xcloud-app.log,
                        lines starting "updates:")
-Settings > Save logs for help puts them in one zip for sending.
+Settings > Help and maintenance > Send to the developer sends them to the
+developer: give it a title and say what happened, read exactly what will
+be sent (sign-in details, tokens, gamertags, profile names, emails, IP
+and MAC addresses are hidden), then press Send. It becomes a public issue
+on github.com/rmach89/xcloud-batocera-hippos; no GitHub account needed.
+At most five a day from one machine. With a child's or teen's profile
+set up, it asks for the adult PIN first.
 
 - The picture is black, flickers or breaks up: hold LB + RB (L1 + R1)
   for 2 seconds while the app opens (safe mode). It turns off GPU
@@ -617,6 +623,18 @@ Settings > Save logs for help puts them in one zip for sending.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.13
+--------------------
+- Settings > Help and maintenance > Send to the developer sends the
+  app's logs (with sign-in details, gamertags, emails and addresses
+  hidden) straight to the developer as a GitHub issue. No GitHub
+  account needed, and you see exactly what is sent first.
+- "Save logs for help" is gone: Send to the developer replaces it.
+- The uninstall screen works with a controller (it only took a
+  keyboard in 1.3.11 and 1.3.12).
+- The uninstall and game list texts from 1.3.11 and 1.3.12 are now in
+  every language.
 
 What's new in 1.3.12
 --------------------

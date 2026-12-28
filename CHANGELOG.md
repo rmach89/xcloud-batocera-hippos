@@ -2,6 +2,13 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.13
+
+- Settings → Help and maintenance → Send to the developer sends the app's logs (with sign-in details, gamertags, emails, IPs and profile names hidden) straight to the developer as a GitHub issue. No GitHub account needed. You see exactly what is sent first. With a child's or teen's profile set up, it asks for the adult PIN first. At most five a day from one machine.
+- "Save logs for help" is gone: Send to the developer replaces it.
+- The uninstall screen (1.3.11) now works with a controller; before, only a keyboard could use it.
+- The uninstall and game list texts added in 1.3.11 and 1.3.12 are translated into every language the app offers.
+
 ## 1.3.12
 
 - Settings > EmulationStation game list has two new switches: Show "Xbox Cloud Gaming" and Show "Xbox Cloud Gaming Settings". Both are on by default, as before. Turned off, that entry leaves the game list, and updates and reinstalls keep the choice. "Xbox Cloud Gaming" stays while no games are listed, because EmulationStation hides a system with nothing in it.
