@@ -2,6 +2,10 @@
 
 Every version of the Xbox Cloud Gaming add-on for Batocera and HippOS. The installer always gets the newest one from the main branch (see [Install](README.md#install)).
 
+## 1.3.14
+
+- **Send to the developer takes tests too.** It asks what it is about: something is wrong, I tested this and it works, or I tested this and it's not right. A test's title starts with "Test (works)" or "Test (not right)".
+
 ## 1.3.13
 
 - Settings → Help and maintenance → Send to the developer sends the app's logs (with sign-in details, gamertags, emails, IPs and profile names hidden) straight to the developer as a GitHub issue. No GitHub account needed. You see exactly what is sent first. With a child's or teen's profile set up, it asks for the adult PIN first. At most five a day from one machine.

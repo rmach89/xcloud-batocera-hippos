@@ -1,6 +1,6 @@
 XBOX CLOUD GAMING for Batocera & HippOS
 =======================================
-Version 1.3.13 (December 2026)
+Version 1.3.14 (December 2026)
 Home page and new versions: https://github.com/rmach89/xcloud-batocera-hippos
 
 An unofficial, fan-made app, used at your own risk. It is not made,
@@ -623,6 +623,11 @@ set up, it asks for the adult PIN first.
   installed after the app need install.sh run again.
 Problems or ideas: https://github.com/rmach89/xcloud-batocera-hippos/issues
 
+
+What's new in 1.3.14
+--------------------
+- Send to the developer takes tests too: something is wrong, I tested this and
+  it works, or I tested this and it's not right.
 
 What's new in 1.3.13
 --------------------
